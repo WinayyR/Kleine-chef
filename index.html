@@ -209,7 +209,9 @@ h1{font-size:clamp(46px,8vw,80px);margin:4px 0 0;line-height:1}
 const $=s=>document.querySelector(s);
 const NUM=['nul','één','twee','drie','vier','vijf','zes'];
 const MEEL='<svg class="ic" viewBox="0 0 64 64" width="1em" height="1em" aria-label="zak meel"><path d="M15 27C9 40 10 55 18 60h28c8-5 9-20 3-33z" fill="#f2e1bf" stroke="#a8763d" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 60h28c4-3 6-8 6-14-4 9-12 11-20 11s-15-2-19-8c1 5 2 9 5 11z" fill="#e3c998"/><path d="M21 27l3-10h16l3 10z" fill="#ead3a8" stroke="#a8763d" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 18c0-6 5-9 7-5 2-5 8-5 9 0 3-3 6 1 4 5z" fill="#ffffff" stroke="#d9c9a8" stroke-width="1.5"/><rect x="19" y="23" width="26" height="6" rx="3" fill="#e0453a"/><rect x="18" y="35" width="28" height="15" rx="3" fill="#fff" stroke="#a8763d" stroke-width="1.8"/><text x="32" y="46.5" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="10" fill="#7a4a1c">MEEL</text></svg>';
-const ico=e=>e==='🌾'?MEEL:e;
+const KETJAP='<svg class="ic" viewBox="0 0 64 64" width="1em" height="1em" aria-label="fles ketjap"><rect x="26" y="4" width="12" height="8" rx="2.5" fill="#e0453a"/><path d="M27 12h10v8c0 3 9 5 9 12v25c0 3-2 5-5 5H23c-3 0-5-2-5-5V32c0-7 9-9 9-12z" fill="#3b1d12" stroke="#1f0e08" stroke-width="2" stroke-linejoin="round"/><path d="M23 30c2-3 5-4 5-8" stroke="#8a5a45" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="16" y="36" width="32" height="15" rx="3" fill="#ffcf3c" stroke="#1f0e08" stroke-width="1.6"/><text x="32" y="47" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="8" fill="#3b1d12">KETJAP</text></svg>';
+const ICO={'🌾':MEEL,'ketjap':KETJAP};
+const ico=e=>ICO[e]||e;
 const STEPS={pak:'🧺',snij:'🔪',roer:'🥄',bak:'🔥',versier:'✨'};
 const R=[
  {id:'pannenkoek',name:'Pannenkoeken',e:'🥞',c:'#ffc93c',klaar:'De pannenkoeken zijn klaar!',
@@ -239,7 +241,29 @@ const R=[
   need:[{e:'🍌',w:'banaan',n:'banaan',pl:'bananen',c:1},{e:'🍓',w:'aardbei',n:'aardbei',pl:'aardbeien',c:3},{e:'🫐',w:'bosbes',n:'bosbes',pl:'bosbessen',c:2},{e:'🥛',w:'melk',n:'pak melk',pl:'pakken melk',c:1}],
   steps:['pak','roer','versier'],mix:'radial-gradient(circle,#f8b4d2,#d76aa0)',roer:'Zet de mixer aan! Draai snel rondjes met je vinger.',
   toppings:['🍓','🫐','🍌','🌿'],base:'radial-gradient(circle,#f28bb6 0 70%,#fff 72% 80%,#e7d3f6 82%)',vers:'Versier je smoothie! Tik of sleep.',
-  fact:'<b>Bosbessen</b> zijn klein, maar zitten boordevol goede dingen. Echte superhelden!'}
+  fact:'<b>Bosbessen</b> zijn klein, maar zitten boordevol goede dingen. Echte superhelden!'},
+ {id:'nasi',name:'Nasi',e:'🍚',c:'#e8a33d',klaar:'De nasi is klaar!',
+  need:[{e:'🍚',w:'rijst',n:'bakje rijst',pl:'bakjes rijst',c:1},{e:'🥚',w:'ei',n:'ei',pl:'eieren',c:2},{e:'🧅',w:'ui',n:'ui',pl:'uien',c:1},{e:'🥕',w:'wortel',n:'wortel',pl:'wortels',c:2},{e:'🍗',w:'kip',n:'stuk kip',pl:'stukken kip',c:1},{e:'ketjap',w:'ketjap',n:'fles ketjap',pl:'flessen ketjap',c:1}],
+  steps:['pak','snij','bak','roer','versier'],cut:['🧅','🥕','🍗'],
+  dev:'pan',food:'🍚',bak:'Bak alles in de wok! Druk op NU als het lekker gebakken is.',
+  mix:'radial-gradient(circle,#c98a3e,#8f5a22)',roer:'Schep de nasi goed om, met een scheutje ketjap! Draai rondjes met je vinger.',
+  toppings:['🍳','🥒','🍤','🌿'],base:'radial-gradient(circle at 30% 35%,#c56a2c 0 6%,transparent 7%),radial-gradient(circle at 62% 30%,#5aa84a 0 5%,transparent 6%),radial-gradient(circle at 45% 65%,#ef8a3a 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#f4d46a 0 5%,transparent 6%),repeating-radial-gradient(circle at 50% 50%,#d9a45a 0 3px,#c98f45 3px 6px)',
+  vers:'Leg een gebakken eitje en wat lekkers op je nasi! Tik of sleep.',
+  fact:'<b>Nasi goreng</b> betekent gebakken rijst. Het komt uit Indonesië!'},
+ {id:'bami',name:'Bami',e:'🍜',c:'#f4b400',klaar:'De bami is klaar!',
+  need:[{e:'🍜',w:'mie',n:'bakje mie',pl:'bakjes mie',c:1},{e:'🥬',w:'kool',n:'kool',pl:'kolen',c:1},{e:'🥕',w:'wortel',n:'wortel',pl:'wortels',c:1},{e:'🧅',w:'ui',n:'ui',pl:'uien',c:1},{e:'🍤',w:'garnaal',n:'garnaal',pl:'garnalen',c:3},{e:'ketjap',w:'ketjap',n:'fles ketjap',pl:'flessen ketjap',c:1}],
+  steps:['pak','snij','bak','roer','versier'],cut:['🥬','🥕','🧅'],
+  dev:'pan',food:'🍜',bak:'Bak de bami in de wok! Druk op NU als hij precies goed is.',
+  mix:'radial-gradient(circle,#f2c25a,#c98a2e)',roer:'Hussel de bami door elkaar! Draai rondjes met je vinger.',
+  toppings:['🍳','🥒','🍗','🌿'],base:'radial-gradient(circle at 35% 40%,#6fbf4f 0 6%,transparent 7%),radial-gradient(circle at 65% 62%,#ef8a3a 0 5%,transparent 6%),repeating-radial-gradient(circle at 30% 30%,#f5cd5e 0 4px,#d9a23c 4px 7px)',
+  vers:'Maak je bami af met een eitje en wat lekkers! Tik of sleep.',
+  fact:'<b>Mie</b> maak je van meel en water. Je trekt het deeg uit tot lange slierten, net als spaghetti!'},
+ {id:'tomsoep',name:'Tomatensoep',e:'🍅',c:'#e8432f',klaar:'De tomatensoep is klaar!',
+  need:[{e:'🍅',w:'tomaat',n:'tomaat',pl:'tomaten',c:4},{e:'🧅',w:'ui',n:'ui',pl:'uien',c:1},{e:'🧄',w:'knoflook',n:'knoflook',pl:'knoflook',c:1},{e:'🥩',w:'gehakt',n:'stuk gehakt',pl:'stukken gehakt',c:1}],
+  steps:['pak','snij','roer','bak'],cut:['🍅','🧅','🧄'],
+  mix:'radial-gradient(circle,#ff8a6a,#d93a26)',roer:'Draai balletjes van het gehakt en roer de soep! Draai rondjes met je vinger.',
+  dev:'pot',food:'🍲',bak:'Kook de soep. Druk op NU als hij lekker borrelt!',dish:'🍲',
+  fact:'Een <b>tomaat</b> is eigenlijk een vrucht, net als een appel. Er zitten namelijk zaadjes in!'}
 ];
 const EXTRA=[{e:'🧦',w:'sok',say:'Een sok?! Die kun je toch niet opeten!'},{e:'🐟',w:'vis'},{e:'🍦',w:'ijsje',say:'Een ijsje! Lekker, maar dat hoort niet in dit recept.'},
  {e:'🌶️',w:'peper',say:'Oei, een pepertje! Veel te heet!'},{e:'🥒',w:'komkommer'},{e:'🍋',w:'citroen',say:'Een citroen? Die is zuur! Die hebben we niet nodig.'},
