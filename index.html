@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .hat{font-size:clamp(70px,12vw,120px);line-height:1;display:inline-block;animation:bob 2.6s ease-in-out infinite}
 h1{font-size:clamp(46px,8vw,80px);margin:4px 0 0;line-height:1}
 .hero p{margin:10px 0 0;font-size:clamp(20px,2.6vw,26px)}
-.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px;max-width:1060px;margin:0 auto;width:100%;padding:4px 4px 24px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:20px;max-width:1060px;margin:0 auto;width:100%;padding:4px 4px 24px}
 .rc{background:var(--card);border-radius:30px;padding:18px 12px 16px;box-shadow:0 8px 0 rgba(43,35,80,.2);text-align:center;position:relative;border-top:14px solid var(--c)}
 .rc:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(43,35,80,.2)}
 .rc .e{font-size:84px;line-height:1.1;display:block}
@@ -145,6 +145,21 @@ h1{font-size:clamp(46px,8vw,80px);margin:4px 0 0;line-height:1}
 @keyframes chop{0%{transform:rotate(-30deg)}50%{transform:rotate(15deg) translateY(30px)}100%{transform:rotate(-30deg)}}
 @keyframes flick{to{transform:scaleY(1.25) translateY(-5px)}}
 @keyframes fall{to{transform:translateY(115vh) rotate(720deg)}}
+@media (max-height:500px){
+ .round{width:46px;height:46px;font-size:22px}.top h2{font-size:24px}
+ .dots{margin:2px 0}.dots i{width:32px;height:32px;font-size:16px}
+ .say{min-height:0;padding:4px 6px 4px 14px;margin:4px auto 6px;font-size:17px}.say .round{width:40px;height:40px}
+ .hat{font-size:54px}h1{font-size:40px}.hero{margin-bottom:10px}.hero p{font-size:18px;margin-top:4px}.rc .e{font-size:56px}
+ .pak{grid-template-columns:1fr 1.5fr;gap:14px}.col{gap:34px}.chip{font-size:18px;padding:1px 8px}
+ .bowl{width:180px;height:76px;border-top-width:10px}.bowl .in{font-size:24px}.bowl .in span{margin:0 -3px -8px}
+ .shelf{padding:8px;gap:8px;border-radius:18px}.item{font-size:32px;aspect-ratio:auto;height:min(25vh,92px);border-radius:14px}.item span{font-size:13px;margin-top:2px}
+ .snij{flex-direction:row;justify-content:center;gap:14px}.board{width:auto;height:54vh}.food{font-size:22vh}.knife{font-size:12vh}.num{font-size:36px}.pile{max-width:28vw;font-size:24px}
+ .roer{gap:10px}.mix{width:44vh}.bar{height:20px;border-width:3px;width:min(300px,60vw)}
+ .bak{gap:10px}.dev{width:23vh}.flames,.lbl{display:none}.meter{height:36px;border-width:4px}.meter .z{font-size:15px}.btn.big{min-height:52px;font-size:26px;padding:4px 50px}.food2{font-size:16vh}
+ .vers{flex-direction:row;justify-content:center;gap:18px}.plate{width:54vh}.pal{max-width:220px;gap:8px}.tp{width:58px;height:58px;font-size:32px;border-radius:18px}.vers .btn{font-size:20px;min-height:52px;padding:4px 20px}
+ #done{gap:6px;justify-content:flex-start}#done h1{font-size:32px}.dish .plate{width:30vh}.bigdish{font-size:26vh}.stars{font-size:34px}.fact{font-size:15px;padding:8px 14px}.btn{font-size:20px;min-height:50px}
+}
+@media (max-width:500px){.pal .tp{width:68px;height:68px;font-size:38px}}
 @media (prefers-reduced-motion:reduce){.hat,.flames span{animation:none}}
 </style>
 </head>
