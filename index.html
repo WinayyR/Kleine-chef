@@ -23,6 +23,7 @@
 :root{color-scheme:light;--tile:#8fd8cf;--tile2:#7ccbc1;--wood:#d39a5c;--wood2:#b47a3e;--ink:#2b2350;--red:#ff5a4e;--sun:#ffc93c;--card:#fffdf8;--green:#2fb36d}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
+.ic{display:inline-block;width:1.3em;height:1.3em;margin:-.15em 0;vertical-align:-.25em;overflow:visible}.item .ic{width:1.4em;height:1.4em;margin:-.2em 0}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
 body{font:700 18px/1.3 'Baloo 2',ui-rounded,system-ui,sans-serif;color:var(--ink);touch-action:manipulation;
  background:linear-gradient(var(--tile2) 3px,transparent 3px) 0 0/64px 64px,linear-gradient(90deg,var(--tile2) 3px,transparent 3px) 0 0/64px 64px,var(--tile)}
@@ -207,6 +208,8 @@ h1{font-size:clamp(46px,8vw,80px);margin:4px 0 0;line-height:1}
 {
 const $=s=>document.querySelector(s);
 const NUM=['nul','één','twee','drie','vier','vijf','zes'];
+const MEEL='<svg class="ic" viewBox="0 0 64 64" width="1em" height="1em" aria-label="zak meel"><path d="M15 27C9 40 10 55 18 60h28c8-5 9-20 3-33z" fill="#f2e1bf" stroke="#a8763d" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 60h28c4-3 6-8 6-14-4 9-12 11-20 11s-15-2-19-8c1 5 2 9 5 11z" fill="#e3c998"/><path d="M21 27l3-10h16l3 10z" fill="#ead3a8" stroke="#a8763d" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 18c0-6 5-9 7-5 2-5 8-5 9 0 3-3 6 1 4 5z" fill="#ffffff" stroke="#d9c9a8" stroke-width="1.5"/><rect x="19" y="23" width="26" height="6" rx="3" fill="#e0453a"/><rect x="18" y="35" width="28" height="15" rx="3" fill="#fff" stroke="#a8763d" stroke-width="1.8"/><text x="32" y="46.5" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="10" fill="#7a4a1c">MEEL</text></svg>';
+const ico=e=>e==='🌾'?MEEL:e;
 const STEPS={pak:'🧺',snij:'🔪',roer:'🥄',bak:'🔥',versier:'✨'};
 const R=[
  {id:'pannenkoek',name:'Pannenkoeken',e:'🥞',c:'#ffc93c',klaar:'De pannenkoeken zijn klaar!',
@@ -273,7 +276,7 @@ const later=(f,ms)=>timers.push(setTimeout(f,ms));
 function stopAll(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];try{speechSynthesis.cancel()}catch(e){}}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
 function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
-function fly(a,b,e,cb){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.textContent=e;
+function fly(a,b,e,cb){const p=a.getBoundingClientRect(),q=b.getBoundingClientRect(),f=document.createElement('div');f.className='fly';f.innerHTML=ico(e);
  f.style.left=p.left+p.width/2+'px';f.style.top=p.top+p.height/2+'px';document.body.appendChild(f);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${q.left+q.width/2-p.left-p.width/2}px,${q.top+q.height/2-p.top-p.height/2}px) scale(.6) rotate(340deg)`}));
  setTimeout(()=>{f.remove();cb&&cb()},560)}
@@ -296,13 +299,13 @@ function next(){si++;if(si>=cur.steps.length)finish();else run()}
 /* 1. pakken */
 function pak(){const r=cur,got=r.need.map(()=>0);let fin=false;
  const items=shuffle([...r.need.map((n,i)=>({...n,i})),...shuffle(EXTRA).slice(0,8-r.need.length)]);
- st.innerHTML=`<div class="pak"><div class="col"><div class="need">${r.need.map((n,i)=>`<div class="chip" id="c${i}">${n.e} <b>0</b>/${n.c}</div>`).join('')}</div><div class="bowl"><div class="in" id="bin"></div></div></div>
- <div class="shelf">${items.map((it,k)=>`<button class="item" data-k="${k}">${it.e}<span>${it.w}</span></button>`).join('')}</div></div>`;
+ st.innerHTML=`<div class="pak"><div class="col"><div class="need">${r.need.map((n,i)=>`<div class="chip" id="c${i}">${ico(n.e)} <b>0</b>/${n.c}</div>`).join('')}</div><div class="bowl"><div class="in" id="bin"></div></div></div>
+ <div class="shelf">${items.map((it,k)=>`<button class="item" data-k="${k}">${ico(it.e)}<span>${it.w}</span></button>`).join('')}</div></div>`;
  say('Pak '+listText(r.need)+'.','Wat hebben we nodig? Pak '+listText(r.need,1)+'. Tik op het eten in de kast.');
  st.querySelector('.shelf').onclick=e=>{const b=e.target.closest('.item');if(!b||fin)return;const it=items[b.dataset.k];
   if(it.i===undefined){sfx.no();shake(b);say(it.say||`Een ${it.w}? Nee hoor, die hoort er niet in!`);return}
   if(got[it.i]>=it.c){sfx.no();shake(b);say(`We hebben al genoeg ${it.c>1?it.pl:it.w}!`);return}
-  const g=++got[it.i];sfx.pop();fly(b,$('#bin'),it.e,()=>$('#bin').insertAdjacentHTML('beforeend',`<span>${it.e}</span>`));
+  const g=++got[it.i];sfx.pop();fly(b,$('#bin'),it.e,()=>$('#bin').insertAdjacentHTML('beforeend',`<span>${ico(it.e)}</span>`));
   const c=$('#c'+it.i);c.querySelector('b').textContent=g;if(g===it.c)c.classList.add('done');
   say(`${g} ${g>1?it.pl:it.n}!`,`${NUM[g]} ${g>1?it.pl:it.n}`);
   if(got.every((v,i)=>v===r.need[i].c)){fin=true;later(()=>{sfx.yay();say('Super! Alles zit in de kom!')},700);later(next,2600)}}}
@@ -324,7 +327,7 @@ function snij(){const q=cur.cut;let k=0,taps=0,busy=false;
 /* 3. roeren */
 function roer(){let tot=0,lastA=null,fin=false;const GOAL=Math.PI*2*4;
  const em=cur.need.flatMap(n=>Array(Math.min(n.c,3)).fill(n.e)).slice(0,9);
- st.innerHTML=`<div class="roer"><div class="mix" id="mix"><div class="liq" id="liq" style="background:${cur.mix}"></div><div class="swirl" id="sw">${em.map((e,i)=>{const d=i*360/em.length;return`<span style="transform:rotate(${d}deg) translateX(min(120px,19vw)) rotate(${-d}deg)">${e}</span>`}).join('')}</div><div class="spoon" id="spoon">🥄</div></div><div class="bar"><i id="bar"></i></div></div>`;
+ st.innerHTML=`<div class="roer"><div class="mix" id="mix"><div class="liq" id="liq" style="background:${cur.mix}"></div><div class="swirl" id="sw">${em.map((e,i)=>{const d=i*360/em.length;return`<span style="transform:rotate(${d}deg) translateX(min(120px,19vw)) rotate(${-d}deg)">${ico(e)}</span>`}).join('')}</div><div class="spoon" id="spoon">🥄</div></div><div class="bar"><i id="bar"></i></div></div>`;
  say(cur.roer);
  const m=$('#mix'),ang=e=>{const b=m.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)};
  const upd=()=>{const p=Math.min(1,tot/GOAL);$('#bar').style.width=p*100+'%';$('#sw').style.transform=`rotate(${tot*.7}rad)`;$('#sw').style.opacity=1-p*.8;$('#liq').style.opacity=.2+p*.8;
